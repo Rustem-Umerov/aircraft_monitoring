@@ -73,11 +73,15 @@ class NominatimClient:
                     # Преобразуем координаты в числа.
                     lat = float(lat)
                     lon = float(lon)
-
                     south, north, west, east = map(float, boundingbox)
 
                 except (TypeError, ValueError) as error:
                     raise ValueError("Координаты Nominatim должны быть числовыми.") from error
+
+                # Перезаписываем данные в типе float.
+                country_data["lat"] = lat
+                country_data["lon"] = lon
+                country_data["boundingbox"] = [south, north, west, east]
 
                 # Проверяем диапазоны широты и долготы.
                 if not -90 <= lat <= 90:
@@ -97,9 +101,6 @@ class NominatimClient:
                 if south > north:
                     raise ValueError("Неверный порядок широт в boundingbox.")
 
-                if west > east:
-                    raise ValueError("Неверный порядок долгот в boundingbox.")
-
             return data
 
         except requests.exceptions.RequestException as error:
@@ -107,6 +108,9 @@ class NominatimClient:
 
         except ValueError as error:
             raise RuntimeError(f"Не удалось обработать ответ Nominatim для страны {country}: {error}") from error
+
+        finally:
+            time.sleep(1)
 
     def get_countries_data(self) -> list[dict[str, Any]]:
         """
@@ -121,13 +125,13 @@ class NominatimClient:
         for country in COUNTRIES:
             try:
                 country_data = self.get_country_data(country)
+                if not country_data:
+                    print(f"Страна {country} не найдена в Nominatim.")
+                    continue
 
             except RuntimeError as error:
                 print(error)
                 continue
-
-            finally:
-                time.sleep(1)
 
             countries_data.extend(country_data)
 
