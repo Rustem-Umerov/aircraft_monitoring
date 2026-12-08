@@ -1,15 +1,8 @@
 import time
+from collections.abc import Iterable
 from typing import Any
 
 import requests
-
-COUNTRIES = (
-    "Germany",
-    "France",
-    "Spain",
-    "Italy",
-    "Poland",
-)
 
 
 class NominatimClient:
@@ -112,17 +105,19 @@ class NominatimClient:
         finally:
             time.sleep(1)
 
-    def get_countries_data(self) -> list[dict[str, Any]]:
+    def get_countries_data(self, countries: Iterable[str]) -> list[dict[str, Any]]:
         """
         Получает географические данные для списка стран.
 
+        Args:
+            countries: Итерируемый объект с названиями стран.
         Returns:
             Список словарей с географическими данными найденных стран.
         """
 
         countries_data: list[dict[str, Any]] = []
 
-        for country in COUNTRIES:
+        for country in countries:
             try:
                 country_data = self.get_country_data(country)
                 if not country_data:
