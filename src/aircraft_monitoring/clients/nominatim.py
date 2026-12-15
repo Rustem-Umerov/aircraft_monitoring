@@ -9,6 +9,8 @@ class NominatimClient:
     """Клиент для получения географических данных через Nominatim API."""
 
     def __init__(self) -> None:
+        """Инициализирует настройки для запросов к Nominatim API."""
+
         self.base_url: str = "https://nominatim.openstreetmap.org/search"
         self.timeout: int = 5
 
