@@ -31,6 +31,7 @@ class NominatimClient:
                 "format": "jsonv2",
                 "featureType": "country",
                 "limit": 1,
+                "accept-language": "en",
             }
 
             response = self.session.get(url=self.base_url, params=params, timeout=self.timeout)
