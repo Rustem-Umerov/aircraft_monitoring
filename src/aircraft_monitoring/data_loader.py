@@ -1,15 +1,15 @@
 from typing import Any
 
-import psycopg2
+from psycopg2.extensions import connection
 
 
 class DataLoader:
     """Класс для загрузки данных в базу данных."""
 
-    def __init__(self, *, db_config: dict[str, Any]) -> None:
-        """Создаёт подключение к базе данных."""
+    def __init__(self, *, db_connection: connection) -> None:
+        """Получает подключение к базе данных."""
 
-        self.connection = psycopg2.connect(**db_config)
+        self.connection = db_connection
 
     def load_countries(self, countries_data: list[dict[str, Any]]) -> None:
         """
@@ -26,8 +26,8 @@ class DataLoader:
             ON CONFLICT (name) DO NOTHING;
         """
 
-        with self.connection as connection:
-            with connection.cursor() as cursor:
+        with self.connection:
+            with self.connection.cursor() as cursor:
 
                 for country in countries_data:
                     cursor.execute(
@@ -77,8 +77,8 @@ class DataLoader:
                 on_ground = EXCLUDED.on_ground;
         """
 
-        with self.connection as connection:
-            with connection.cursor() as cursor:
+        with self.connection:
+            with self.connection.cursor() as cursor:
 
                 for aircraft in aircrafts_data:
                     cursor.execute(
@@ -108,18 +108,3 @@ class DataLoader:
                             country_id,
                         ),
                     )
-
-    def close(self) -> None:
-        """Закрывает соединение с базой данных."""
-
-        self.connection.close()
-
-    def __enter__(self) -> "DataLoader":
-        """Возвращает объект DataLoader для использования в контекстном менеджере."""
-
-        return self
-
-    def __exit__(self, exc_type: Any, exc_val: Any, exc_tb: Any) -> None:
-        """Закрывает соединение с базой данных при выходе из контекстного менеджера."""
-
-        self.close()
