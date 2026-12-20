@@ -1,4 +1,4 @@
-from typing import Any
+from typing import Any, cast
 
 from psycopg2.extensions import connection
 
@@ -10,6 +10,23 @@ class DataLoader:
         """Получает подключение к базе данных."""
 
         self.connection = db_connection
+
+    def is_data_missing(self) -> bool:
+        """Проверяет, отсутствуют ли данные хотя бы в одной таблице."""
+
+        query = """
+                SELECT
+                    NOT EXISTS (SELECT 1 FROM countries)
+                    OR
+                    NOT EXISTS (SELECT 1 FROM aircrafts)
+            """
+
+        with self.connection:
+            with self.connection.cursor() as cursor:
+                cursor.execute(query)
+                result = cast(bool, cursor.fetchone()[0])
+
+        return result
 
     def load_countries(self, countries_data: list[dict[str, Any]]) -> None:
         """
