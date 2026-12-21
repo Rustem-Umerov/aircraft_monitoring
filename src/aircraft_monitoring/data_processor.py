@@ -62,7 +62,7 @@ def process_aircrafts_data(aircrafts_data: list[dict[str, Any]]) -> list[dict[st
                     squawk,
                     spi,
                     position_source,
-                ) = state
+                ) = state[:17]
 
                 data = {
                     "icao24": icao24,
