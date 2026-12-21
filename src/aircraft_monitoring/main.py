@@ -17,6 +17,11 @@ COUNTRIES = (
     "Spain",
     "Italy",
     "Poland",
+    "Finland",
+    "Sweden",
+    "Norway",
+    "Austria",
+    "Portugal",
 )
 
 MENU = {
@@ -86,10 +91,17 @@ def handle_user_choice(
     :param choice: Номер выбранного пункта меню.
     :param actions: Словарь с методами DBManager.
     """
+    if choice == 3:
+        avg_speed = actions[choice]()
+        if avg_speed is None:
+            result = "Нет данных для расчёта средней скорости."
+        else:
+            result = f"Средняя скорость всех самолётов: {avg_speed:.2f}"
 
-    if choice == 5:
+    elif choice == 5:
         keyword = input("Введите позывной: ").strip()
         result = actions[choice](keyword)
+
     else:
         result = actions[choice]()
 

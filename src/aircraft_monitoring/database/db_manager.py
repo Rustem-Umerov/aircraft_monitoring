@@ -21,7 +21,8 @@ class DBManager:
             FROM countries
             LEFT JOIN aircrafts
                 ON countries.id = aircrafts.country_id
-            GROUP BY countries.id, countries.name;
+            GROUP BY countries.id, countries.name
+            ORDER BY countries.name;
         """
         with self.connection:
             with self.connection.cursor() as cursor:

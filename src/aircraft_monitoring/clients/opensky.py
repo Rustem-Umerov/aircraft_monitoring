@@ -11,7 +11,7 @@ class OpenSkyClient:
         """Инициализирует настройки для запросов к OpenSky API."""
 
         self.base_url: str = "https://opensky-network.org/api/states/all"
-        self.timeout: int = 5
+        self.timeout: int = 10
 
         self.session = requests.Session()
         self.session.headers.update({"User-Agent": "AircraftMonitoring/1.0 (rustem.umerov.00@yandex.ru)"})
