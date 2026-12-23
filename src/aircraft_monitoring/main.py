@@ -8,7 +8,11 @@ from aircraft_monitoring.clients.nominatim import NominatimClient
 from aircraft_monitoring.clients.opensky import OpenSkyClient
 from aircraft_monitoring.data_loader import DataLoader
 from aircraft_monitoring.data_processor import process_aircrafts_data, process_countries_data
-from aircraft_monitoring.database.db_creator import get_db_config
+from aircraft_monitoring.database.db_creator import (
+    create_database,
+    create_tables,
+    get_db_config,
+)
 from aircraft_monitoring.database.db_manager import DBManager
 
 COUNTRIES = (
@@ -128,6 +132,9 @@ def main() -> None:
     """Запускает приложение и организует взаимодействие с пользователем."""
 
     db_config = get_db_config()
+
+    create_database(db_config)
+    create_tables(db_config)
 
     with closing(psycopg2.connect(**db_config)) as conn:
         data_loader = DataLoader(db_connection=conn)

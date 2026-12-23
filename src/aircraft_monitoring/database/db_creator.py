@@ -77,16 +77,3 @@ def create_tables(db_config: dict[str, Any]) -> None:
                 cursor.execute(schema)
 
     print("Таблицы успешно созданы или уже существуют.")
-
-
-def main() -> None:
-    """Создаёт базу данных и таблицы."""
-
-    db_config = get_db_config()
-
-    create_database(db_config)
-    create_tables(db_config)
-
-
-if __name__ == "__main__":
-    main()
